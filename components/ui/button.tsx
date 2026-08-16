@@ -1,24 +1,25 @@
 import Link from "next/link";
 import { type ComponentPropsWithoutRef } from "react";
+import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "outline";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-600 text-white shadow-sm shadow-indigo-600/25 hover:bg-indigo-700 focus-visible:ring-indigo-600",
+    "bg-brand text-white shadow-brand hover:bg-brand-hover active:bg-brand-active focus-visible:ring-brand/30",
   secondary:
-    "bg-white text-slate-900 ring-1 ring-slate-200 hover:bg-slate-50 focus-visible:ring-slate-400",
-  ghost:
-    "text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400",
+    "bg-surface text-foreground ring-1 ring-border hover:bg-surface-muted active:bg-surface-subtle focus-visible:ring-border",
   outline:
-    "border border-indigo-200 bg-indigo-50/50 text-indigo-700 hover:bg-indigo-50 focus-visible:ring-indigo-600",
+    "border border-brand-muted bg-brand-subtle/50 text-brand hover:bg-brand-subtle active:bg-brand-muted/50 focus-visible:ring-brand/30",
+  ghost:
+    "text-muted hover:bg-surface-subtle hover:text-foreground active:bg-surface-muted focus-visible:ring-border",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm font-medium",
-  lg: "h-12 px-6 text-base font-medium",
+  sm: "h-9 px-4 text-small font-medium",
+  md: "h-11 px-5 text-small font-medium",
+  lg: "h-12 px-6 text-body font-medium",
 };
 
 type BaseProps = {
@@ -35,9 +36,8 @@ type ButtonAsLink = BaseProps &
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-function cn(...classes: Array<string | undefined | false>) {
-  return classes.filter(Boolean).join(" ");
-}
+const baseStyles =
+  "inline-flex items-center justify-center rounded-button transition-colors focus-ring focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 export function Button({
   variant = "primary",
@@ -46,7 +46,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+    baseStyles,
     variantStyles[variant],
     sizeStyles[size],
     className,

@@ -1,3 +1,6 @@
+import { cn } from "@/lib/cn";
+import { BodyText, Eyebrow, SectionTitle } from "@/components/ui/typography";
+
 type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
@@ -16,23 +19,13 @@ export function SectionHeading({
 
   return (
     <div className={cn("max-w-2xl", alignment)}>
-      {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-        {title}
-      </h2>
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+      <SectionTitle className={cn(eyebrow && "mt-3")}>{title}</SectionTitle>
       {description ? (
-        <p className="mt-4 text-lg leading-relaxed text-slate-600">
+        <BodyText size="lg" className="mt-4">
           {description}
-        </p>
+        </BodyText>
       ) : null}
     </div>
   );
-}
-
-function cn(...classes: Array<string | undefined | false>) {
-  return classes.filter(Boolean).join(" ");
 }
